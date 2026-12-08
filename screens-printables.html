@@ -17,6 +17,15 @@ sitemap: false
 .sp-box{background:#E3F3F4;border-radius:14px;padding:18px 20px}
 .sp-box h3{color:#00676F;font-size:17px;margin:0 0 6px}
 .sp-box p{font-size:14.5px !important;margin:0 !important}
+.sp-form{display:flex;flex-direction:column;gap:12px;margin-top:16px;max-width:460px}
+.sp-form input[type=text],.sp-form input[type=email]{font-size:16px;padding:13px 16px;border:2px solid #76C5C9;border-radius:12px;background:#fff;font-family:inherit}
+.sp-form input:focus{outline:none;border-color:#008E97}
+.sp-hp{position:absolute;left:-9999px;width:1px;height:1px}
+.sp-check{font-size:13.5px;color:#4A5859;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.sp-check input{margin-top:3px;accent-color:#008E97}
+.sp-form .sp-btn{border:none;cursor:pointer;align-self:flex-start;font-family:inherit}
+.sp-done{background:#E3F3F4;border-radius:14px;padding:16px 20px;margin-top:14px}
+.sp-done h3{color:#00676F;margin:0 0 4px}
 .sp-more{background:#fff;border:2px solid #76C5C9;border-radius:16px;padding:22px 26px;margin-top:10px}
 @media(max-width:700px){.sp-grid{grid-template-columns:1fr}.sp-card{padding:24px 22px}}
 </style>
@@ -27,11 +36,36 @@ sitemap: false
 
 <div class="sp-card">
   <span class="sp-label">FOR BOOK READERS</span>
-  <h2>Screens, Tech &amp; Little Ones: Printable Toolkit</h2>
-  <p>All 11 printable tools from the book, including the family tech plan, transition cards, first–then board, screen-free activity cards and the social story <em>When the Tablet Goes to Sleep</em>.</p>
- <a class="sp-btn" href="/assets/screens-tech-little-ones-printables.pdf" target="_blank" rel="noopener">Open the printables (PDF)</a>
-  <p class="sp-small">PDF, about 1.8 MB · US Letter size. The file opens in a new tab, where you can print it or save it to your device.</p>
+  <h2>Get your printables by email</h2>
+  <p>All 11 printable tools from the book, including the family tech plan, transition cards, first–then board, screen-free activity cards and the social story <em>When the Tablet Goes to Sleep</em>. Enter your email and we'll send the PDF straight to your inbox, so you always have a copy when you need to print it again.</p>
+  <form id="sp-form" class="sp-form">
+    <input type="text" name="name" placeholder="Your first name" autocomplete="given-name">
+    <input type="email" name="email" placeholder="Your email address" required autocomplete="email">
+    <input type="text" name="website" class="sp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="sp-check"><input type="checkbox" name="news" value="yes"> Yes, I'd also like occasional tips and new resources from Enriching Early Learning. I can unsubscribe any time.</label>
+    <button type="submit" class="sp-btn">Email me the printables</button>
+  </form>
+  <div id="sp-done" class="sp-done" hidden>
+    <h3>Check your inbox!</h3>
+    <p>Your printables are on their way. If you don't see the email in a few minutes, please check your spam or promotions folder.</p>
+  </div>
+  <p class="sp-small">Need them right now? <a href="/assets/screens-tech-little-ones-printables.pdf" target="_blank" rel="noopener">Open the printables in your browser</a>.</p>
 </div>
+
+<script>
+(function(){
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz69XulolF9HSdDYBN9LkHM0cumgflXsms2K4hFJvUbIbgeO6OmTGkISKUoFEWHVaN4QA/exec';
+  var f = document.getElementById('sp-form'), done = document.getElementById('sp-done');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) })
+      .then(function(){ f.hidden = true; done.hidden = false; })
+      .catch(function(){ btn.disabled = false; btn.textContent = 'Email me the printables';
+        alert('Sorry, something went wrong. Please try again, or use the link below to open the printables.'); });
+  });
+})();
+</script>
 
 <h2>Tips for printing</h2>
 <div class="sp-grid">

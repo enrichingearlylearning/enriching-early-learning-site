@@ -1,0 +1,87 @@
+---
+layout: page
+title: "Your Free Printables"
+permalink: /kindergarten-printables/
+description: "Free printable download for readers of Transitioning to Kindergarten by Arzoo Naushad Rupani."
+sitemap: false
+---
+<style>
+.sp-wrap{max-width:760px;margin:0 auto}
+.sp-card{background:#FAF4EA;border-radius:18px;padding:30px 32px;margin:8px 0 28px;border-left:8px solid #EB776A}
+.sp-label{display:inline-block;background:#EB776A;color:#fff;font-weight:700;font-size:12px;letter-spacing:1.5px;padding:6px 14px;border-radius:14px;margin-bottom:12px}
+.sp-card h2{color:#00676F;margin:0 0 10px;font-size:26px}
+.sp-btn{display:inline-block;background:#008E97;color:#fff !important;text-decoration:none;font-weight:700;font-size:17px;padding:15px 30px;border-radius:30px;margin:10px 0 6px}
+.sp-btn:hover{background:#00676F}
+.sp-small{font-size:13.5px !important;color:#6B7778 !important}
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 28px}
+.sp-box{background:#E3F3F4;border-radius:14px;padding:18px 20px}
+.sp-box h3{color:#00676F;font-size:17px;margin:0 0 6px}
+.sp-box p{font-size:14.5px !important;margin:0 !important}
+.sp-form{display:flex;flex-direction:column;gap:12px;margin-top:16px;max-width:460px}
+.sp-form input[type=text],.sp-form input[type=email]{font-size:16px;padding:13px 16px;border:2px solid #76C5C9;border-radius:12px;background:#fff;font-family:inherit}
+.sp-form input:focus{outline:none;border-color:#008E97}
+.sp-wrap [hidden]{display:none !important}
+.sp-hp{position:absolute;left:-9999px;width:1px;height:1px}
+.sp-check{font-size:13.5px;color:#4A5859;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.sp-check input{margin-top:3px;accent-color:#008E97}
+.sp-form .sp-btn{border:none;cursor:pointer;align-self:flex-start;font-family:inherit}
+.sp-done{background:#E3F3F4;border-radius:14px;padding:16px 20px;margin-top:14px}
+.sp-done h3{color:#00676F;margin:0 0 4px}
+.sp-more{background:#fff;border:2px solid #76C5C9;border-radius:16px;padding:22px 26px;margin-top:10px}
+@media(max-width:700px){.sp-grid{grid-template-columns:1fr}.sp-card{padding:24px 22px}}
+</style>
+
+<div class="sp-wrap">
+
+<p>Thank you for reading <strong>Transitioning to Kindergarten: A Comprehensive Guide for Parents and Teachers</strong>. Here are all the printables from the book, ready to print as many times as you need, so your book can stay in one piece.</p>
+
+<div class="sp-card">
+  <span class="sp-label">FOR BOOK READERS</span>
+  <h2>Get your printables by email</h2>
+  <p>All 10 printable tools from the book, including the getting ready timeline, countdown calendar, readiness checklist, daily routine visual schedule and the social story <em>My First Day of Kindergarten</em>. Enter your email and we'll send the PDF straight to your inbox, so you always have a copy when you need to print it again.</p>
+  <form id="sp-form" class="sp-form">
+    <input type="text" name="name" placeholder="Your first name" autocomplete="given-name">
+    <input type="email" name="email" placeholder="Your email address" required autocomplete="email">
+    <input type="hidden" name="book" value="kindergarten">
+    <input type="text" name="website" class="sp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="sp-check"><input type="checkbox" name="news" value="yes"> Yes, I'd also like occasional tips and new resources from Enriching Early Learning. I can unsubscribe any time.</label>
+    <button type="submit" class="sp-btn">Email me the printables</button>
+  </form>
+  <div id="sp-done" class="sp-done" hidden>
+    <h3>Check your inbox!</h3>
+    <p>Your printables are on their way. If you don't see the email in a few minutes, please check your spam or promotions folder.</p>
+  </div>
+  <p class="sp-small">Need them right now? <a href="/assets/transitioning-to-kindergarten-printables.pdf" target="_blank" rel="noopener">Open the printables in your browser</a>.</p>
+</div>
+
+<script>
+(function(){
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxVr4yF9lRWKu99By8Ur_-TadsO6z2CrrcdfpABbCN7HcFFlWlEnjZzDGGVTtdz5u5uxA/exec';
+  var f = document.getElementById('sp-form'), done = document.getElementById('sp-done');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) })
+      .then(function(){ f.style.display = "none"; done.hidden = false; })
+      .catch(function(){ btn.disabled = false; btn.textContent = 'Email me the printables';
+        alert('Sorry, something went wrong. Please try again, or use the link below to open the printables.'); });
+  });
+})();
+</script>
+
+<h2>Tips for printing</h2>
+<div class="sp-grid">
+  <div class="sp-box"><h3>Type before you print</h3><p>Open the PDF in the free Adobe Acrobat Reader to type into the forms and add your own photos to the social story.</p></div>
+  <div class="sp-box"><h3>Make cards last</h3><p>Print the cards on card stock and laminate them, or slip them into plastic sleeves.</p></div>
+  <div class="sp-box"><h3>Print what you need</h3><p>Choose only the pages you want in your printer settings, and print extra copies whenever you need them.</p></div>
+  <div class="sp-box"><h3>Share with the teacher</h3><p>Print the Getting to Know My Child form and communication log to share with your child's teacher.</p></div>
+</div>
+
+<p class="sp-small">These printables are for use with your own family or class. Please don't share or resell them. Thank you for supporting a small, independent business!</p>
+
+<div class="sp-more">
+  <h2 style="color:#00676F;font-size:21px;margin:0 0 8px">Did the book help?</h2>
+  <p>A short review on Amazon helps other families find it, and it means a lot to us. For more support, explore our <a href="/services/">services</a> or <a href="https://linktr.ee/enrichingearlylearning#494275409">book a free consultation</a>.</p>
+</div>
+
+</div>
